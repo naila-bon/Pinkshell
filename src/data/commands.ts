@@ -180,8 +180,6 @@ export const COMMANDS: Record<string, () => OutputLineType[]> = {
     { text: "", kind: "output" },
     { text: "    fix: project", kind: "output" },
     { text: "", kind: "output" },
-    { text: "    project", kind: "output" },
-    { text: "", kind: "output" },
     { text: "we've all been there. it's okay ♡", kind: "success" },
   ],
 
