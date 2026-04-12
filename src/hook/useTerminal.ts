@@ -1,16 +1,6 @@
 import type { HistoryEntry, OutputLineType } from "@/types/terminal";
 import { useState } from "react";
-
-const COMMANDS: Record<string, () => OutputLineType[]> = {
-  "pet cat": () => [
-    { text: " ( ^ω^ )", kind: "ascii" },
-    { text: "ronron +10", kind: "success" },
-  ],
-
-  "make tea": () => [{ text: "☕ earl grey...", kind: "success" }],
-
-  help: () => [{ text: "commandes : help, pet cat, make tea", kind: "info" }],
-};
+import { COMMANDS } from "@/commands";
 
 export const useTerminal = () => {
   const [history, setHistory] = useState<HistoryEntry[]>([]);
@@ -34,7 +24,7 @@ export const useTerminal = () => {
     const fn = COMMANDS[cmd];
     const lines: OutputLineType[] = fn
       ? fn()
-      : [{ text: `commande inconnue : '${cmd}'`, kind: "error" }];
+      : [{ text: `Command not found: '${cmd}'`, kind: "error" }];
 
     setHistory((prev) => [...prev, { id: Date.now(), command: raw, lines }]);
   }

@@ -29,6 +29,7 @@ export const InputTerminal = ({
         autoFocus
         spellCheck={false}
         autoComplete="off"
+        placeholder="Type a command..."
       />
     </TerminalLine>
   );
