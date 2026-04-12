@@ -9,11 +9,13 @@ export const Terminal = () => {
         borderRadius="2xl"
         borderColor="terminal.border"
         bg="terminal.bg"
-        minH="99vh"
-        minW="99vw"
+        h="99vh"
+        w="99vw"
         overflow={"hidden"}
+        gap={0}
       >
         <Box
+          flexShrink={0}
           display={"flex"}
           borderColor="terminal.border"
           bg="terminal.titlebar"
@@ -42,7 +44,7 @@ export const Terminal = () => {
             {__APP_NAME__} - zsh
           </Text>
         </Box>
-        <Box flex="1">
+        <Box flex="1" minH={0} overflow="hidden">
           <TerminalBody />
         </Box>
       </Stack>

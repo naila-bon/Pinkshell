@@ -46,6 +46,7 @@ export const TerminalBody = () => {
 
   return (
     <Box
+      h="100%"
       flex={1}
       display="flex"
       flexDirection="column"
@@ -54,7 +55,16 @@ export const TerminalBody = () => {
       minH={0}
       onClick={() => inputRef.current?.focus()}
     >
-      <Box flex={1} minH={0} overflow="auto">
+      <Box
+        flex={1}
+        minH={0}
+        overflow="auto"
+        css={{
+          "&::-webkit-scrollbar": { display: "none" },
+          scrollbarWidth: "none",
+          msOverflowStyle: "none",
+        }}
+      >
         {WELCOME_LINES.map((line, index) => (
           <OutputLine key={index} line={line} />
         ))}
@@ -66,15 +76,16 @@ export const TerminalBody = () => {
             ))}
           </div>
         ))}
+        <InputTerminal
+          input={input}
+          setInput={setInput}
+          inputRef={inputRef}
+          handleOnKeyDown={(e: KeyboardEvent<HTMLInputElement>) =>
+            handleOnKeyDown(e)
+          }
+        />
         <div ref={bottomRef} />
       </Box>
-
-      <InputTerminal
-        input={input}
-        setInput={setInput}
-        inputRef={inputRef}
-        handleOnKeyDown={(e: KeyboardEvent<HTMLInputElement>) => handleOnKeyDown(e)}
-      />
     </Box>
   );
 };
