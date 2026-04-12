@@ -1,5 +1,13 @@
 import type { OutputLineType } from "@/types/terminal"
 
+const FORTUNES = [
+  "Today is a good day to create something soft and bright.",
+  "A little kindness will open a new door.",
+  "Your next idea will feel like warm light.",
+  "Small surprises are waiting around the corner.",
+  "Take a quiet moment to celebrate a tiny win.",
+]
+
 export const COMMANDS: Record<string, () => OutputLineType[]> = {
   "pet cat": () => [
     { text: " ( ^ω^ )", kind: "ascii" },
@@ -23,6 +31,9 @@ export const COMMANDS: Record<string, () => OutputLineType[]> = {
   ],
 
   fortune: () => [
-    { text: "Today is a good day to create something soft and bright.", kind: "success" },
+    {
+      text: FORTUNES[Math.floor(Math.random() * FORTUNES.length)],
+      kind: "success",
+    },
   ],
 }
