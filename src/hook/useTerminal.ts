@@ -1,6 +1,6 @@
 import type { HistoryEntry, OutputLineType } from "@/types/terminal";
 import { useState } from "react";
-import { COMMANDS } from "@/commands";
+import { COMMANDS } from "@/data/commands";
 
 export const useTerminal = () => {
   const [history, setHistory] = useState<HistoryEntry[]>([]);
