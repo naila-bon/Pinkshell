@@ -76,9 +76,9 @@ export const COMMANDS: Record<string, () => OutputLineType[]> = {
   ls: () => [
     { text: "drwxr-xr-x  dreams/", kind: "output" },
     { text: "drwxr-xr-x  unfinished-projects/", kind: "output" },
+    { text: "-rw-r--r--  feelings.log", kind: "output" },
     { text: "-rw-r--r--  todo.md", kind: "output" },
     { text: "-rw-r--r--  playlist.m3u", kind: "output" },
-    { text: "-rw-r--r--  feelings.log", kind: "output" },
     { text: "-rwxr-xr-x  do-it-later.sh", kind: "output" },
     { text: "", kind: "output" },
     { text: "6 items. some of them need attention.", kind: "info" },
@@ -137,5 +137,88 @@ export const COMMANDS: Record<string, () => OutputLineType[]> = {
       text: `  ✨ ${FORTUNES[Math.floor(Math.random() * FORTUNES.length)]}`,
       kind: "success",
     },
+  ],
+
+  "rm -rf /": () => [
+    { text: "calculating consequences…", kind: "info" },
+    { text: "  deleting bad vibes…  ✓", kind: "success" },
+    { text: "  deleting mondays…    ✓", kind: "success" },
+    { text: "  deleting that email… ✓", kind: "success" },
+    { text: "", kind: "output" },
+    { text: "done. everything is soft now.", kind: "success" },
+  ],
+
+  "git blame": () => [
+    { text: "analyzing commit history…", kind: "info" },
+    { text: "", kind: "output" },
+    {
+      text: "  a3f9c1  you  3 days ago   'it works, don't touch'",
+      kind: "output",
+    },
+    {
+      text: "  b12e44  you  2 weeks ago  'final fix (for real)'",
+      kind: "output",
+    },
+    {
+      text: "  c99d02  you  1 month ago  'FINAL final version'",
+      kind: "output",
+    },
+    { text: "", kind: "output" },
+    { text: "the culprit is you. but you already knew that ♡", kind: "error" },
+  ],
+
+  "git log": () => [
+    { text: "commit a3f9c1 (HEAD -> main)", kind: "info" },
+    { text: "Author: you <you@pinkshell.dev>", kind: "output" },
+    { text: "Date:   just now", kind: "output" },
+    { text: "", kind: "output" },
+    { text: "    fix: fix: project", kind: "error" },
+    { text: "", kind: "output" },
+    { text: "commit b12e44", kind: "info" },
+    { text: "Author: you <you@pinkshell.dev>", kind: "output" },
+    { text: "Date:   10 minutes ago", kind: "output" },
+    { text: "", kind: "output" },
+    { text: "    fix: project", kind: "output" },
+    { text: "", kind: "output" },
+    { text: "    project", kind: "output" },
+    { text: "", kind: "output" },
+    { text: "we've all been there. it's okay ♡", kind: "success" },
+  ],
+
+  "git push": () => [
+    { text: "pushing feelings to origin/main…", kind: "info" },
+    { text: "  remote: everything received ✓", kind: "success" },
+    { text: "  branch is 3 hugs ahead of origin", kind: "output" },
+  ],
+
+  "npm install": () => [
+    { text: "installing node_modules…", kind: "info" },
+    { text: "  added 847 packages (mostly vibes)", kind: "output" },
+    { text: "  0 vulnerabilities, infinite possibilities", kind: "success" },
+  ],
+
+  "cd ..": () => [{ text: "you can't go back, only forward ✿", kind: "info" }],
+
+  vim: () => [
+    { text: "opening vim...", kind: "info" },
+    { text: "  ...", kind: "info" },
+    { text: "  just kidding. use vscode like a normal person.", kind: "error" },
+  ],
+
+  "cat feelings.log": () => [
+    { text: "reading feelings.log…", kind: "info" },
+    { text: "", kind: "output" },
+    { text: "  [info]  a little tired but mostly okay", kind: "output" },
+    { text: "  [info]  proud of what i built today", kind: "output" },
+    { text: "  [warn]  need more tea", kind: "error" },
+    { text: "  [info]  excited about what comes next", kind: "success" },
+  ],
+
+  "sudo make me a sandwich": () => [
+    { text: "  (\\_/)", kind: "ascii" },
+    { text: "  ( •_•)", kind: "ascii" },
+    { text: "  / > [==]", kind: "ascii" },
+    { text: "", kind: "output" },
+    { text: "okay.", kind: "success" },
   ],
 };
