@@ -3,6 +3,10 @@ import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
 const config = defineConfig({
     theme: {
         tokens: {
+            fonts: {
+                mono: { value: "'JetBrains Mono', monospace" },
+                ui: { value: "'Nunito', sans-serif" },
+            },
             colors: {
                 violet: {
                     950: { value: "#1a1025" },

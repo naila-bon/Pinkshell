@@ -1,4 +1,5 @@
 import { Box, Flex, HStack, Stack, Text } from "@chakra-ui/react";
+import { TerminalBody } from "./TerminalBody";
 
 export const Terminal = () => {
   return (
@@ -12,21 +13,39 @@ export const Terminal = () => {
         minW="99vw"
         overflow={"hidden"}
       >
-        <Box display={"flex"}
+        <Box
+          display={"flex"}
           borderColor="terminal.border"
-          bg="terminal.titlebar" borderBottomWidth={1}
+          bg="terminal.titlebar"
+          borderBottomWidth={1}
           minH="10"
-          pt={2} pr={4} pb={2} pl={4}
+          pt={2}
+          pr={4}
+          pb={2}
+          pl={4}
           position="relative"
-        > <HStack position={"absolute"} top="50%" transform="translateY(-50%)">
-            <Box borderRadius="full" w="3.5" h="3.5" bgColor={"dot.close"} /> <Box borderRadius="full" w="3.5" h="3.5" bgColor={"dot.minimize"} /><Box borderRadius="full" w="3.5" h="3.5" bgColor={"dot.maximize"} /></HStack><Text position="absolute"
-              left="50%"
-              transform="translateX(-50%)"
-              color="terminal.accent"
-              fontSize="sm"
-              userSelect="none">{__APP_NAME__} - zsh</Text></Box>
-              <Box flex="1"></Box>
+        >
+          <HStack position={"absolute"} top="50%" transform="translateY(-50%)">
+            <Box borderRadius="full" w="3.5" h="3.5" bgColor={"dot.close"} />{" "}
+            <Box borderRadius="full" w="3.5" h="3.5" bgColor={"dot.minimize"} />
+            <Box borderRadius="full" w="3.5" h="3.5" bgColor={"dot.maximize"} />
+          </HStack>
+          <Text
+            position="absolute"
+            left="50%"
+            transform="translateX(-50%)"
+            color="terminal.accent"
+            fontSize="sm"
+            fontFamily="ui"
+            userSelect="none"
+          >
+            {__APP_NAME__} - zsh
+          </Text>
+        </Box>
+        <Box flex="1">
+          <TerminalBody />
+        </Box>
       </Stack>
     </Flex>
-  )
-}
+  );
+};
