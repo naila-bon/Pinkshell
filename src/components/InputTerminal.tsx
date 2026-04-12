@@ -1,22 +1,25 @@
+import { type KeyboardEvent, type RefObject } from "react";
 import { Input } from "@chakra-ui/react";
 import { TerminalLine } from "./TerminalLine";
-import {type KeyboardEvent } from "react";
 
 
 type InputTerminalProps = {
   input: string;
   setInput: (input: string) => void;
+  inputRef: RefObject<HTMLInputElement | null>;
   handleOnKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void;
 };
 
 export const InputTerminal = ({
   input,
   setInput,
+  inputRef,
   handleOnKeyDown,
 }: InputTerminalProps) => {
   return (
     <TerminalLine lineHeight="taller" gap="2">
       <Input
+        ref={inputRef}
         value={input}
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={handleOnKeyDown}

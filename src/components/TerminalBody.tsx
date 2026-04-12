@@ -8,6 +8,7 @@ import { InputTerminal } from "./InputTerminal";
 
 export const TerminalBody = () => {
   const bottomRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const {
     history,
     input,
@@ -19,7 +20,7 @@ export const TerminalBody = () => {
   } = useTerminal();
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [history]);
 
   const handleOnKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -44,8 +45,16 @@ export const TerminalBody = () => {
   };
 
   return (
-    <Box flex={1} display="flex" flexDirection="column" px="5" py="3">
-      <Box flex={1} overflow="auto">
+    <Box
+      flex={1}
+      display="flex"
+      flexDirection="column"
+      px="5"
+      py="3"
+      minH={0}
+      onClick={() => inputRef.current?.focus()}
+    >
+      <Box flex={1} minH={0} overflow="auto">
         {WELCOME_LINES.map((line, index) => (
           <OutputLine key={index} line={line} />
         ))}
@@ -63,6 +72,7 @@ export const TerminalBody = () => {
       <InputTerminal
         input={input}
         setInput={setInput}
+        inputRef={inputRef}
         handleOnKeyDown={(e: KeyboardEvent<HTMLInputElement>) => handleOnKeyDown(e)}
       />
     </Box>
