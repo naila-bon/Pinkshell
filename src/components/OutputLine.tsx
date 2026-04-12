@@ -11,6 +11,7 @@ export const OutputLine = ({ line }: OutputLineProps) => {
       fontFamily="mono"
       lineHeight="taller"
       color={kindColor[line.kind]}
+      whiteSpace="pre"
     >
     {line.text || "\u00a0"}
     </Text>
